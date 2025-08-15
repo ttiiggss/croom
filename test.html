@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nostr Classroom - Debug Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            line-height: 1.6;
+        }
+        .test-section {
+            background: #f5f5f5;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+            border-left: 4px solid #1976d2;
+        }
+        .success { color: #28a745; }
+        .error { color: #dc3545; }
+        .warning { color: #ffc107; }
+        button {
+            background: #1976d2;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 0.5rem 0;
+        }
+        button:hover { background: #1565c0; }
+        pre {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 Nostr Classroom Debug Test</h1>
+    
+    <div class="test-section">
+        <h3>1. Browser Extension Check</h3>
+        <p id="extensionStatus">Checking...</p>
+        <button onclick="checkExtension()">Re-check Extension</button>
+    </div>
+
+    <div class="test-section">
+        <h3>2. Extension Methods Test</h3>
+        <p id="methodsStatus">Waiting for extension check...</p>
+        <button onclick="testMethods()" id="testMethodsBtn" disabled>Test Methods</button>
+    </div>
+
+    <div class="test-section">
+        <h3>3. Public Key Test</h3>
+        <p id="pubkeyStatus">Waiting for methods test...</p>
+        <button onclick="testPublicKey()" id="testPubkeyBtn" disabled>Get Public Key</button>
+        <pre id="pubkeyResult" style="display: none;"></pre>
+    </div>
+
+    <div class="test-section">
+        <h3>4. Event Signing Test</h3>
+        <p id="signingStatus">Waiting for public key test...</p>
+        <button onclick="testSigning()" id="testSigningBtn" disabled>Test Event Signing</button>
+        <pre id="signingResult" style="display: none;"></pre>
+    </div>
+
+    <div class="test-section">
+        <h3>5. Launch Main App</h3>
+        <p>If all tests pass, you can launch the main application:</p>
+        <a href="index.html" style="display: inline-block; background: #28a745; color: white; padding: 0.75rem 1.5rem; text-decoration: none; border-radius: 4px;">🚀 Launch Nostr Classroom</a>
+    </div>
+
+    <script>
+        let extensionAvailable = false;
+        let methodsAvailable = false;
+        let pubkeyWorking = false;
+
+        function updateStatus(elementId, message, type = 'info') {
+            const element = document.getElementById(elementId);
+            element.innerHTML = message;
+            element.className = type;
+        }
+
+        function checkExtension() {
+            if (typeof window.nostr !== 'undefined' && window.nostr) {
+                updateStatus('extensionStatus', '✅ Nostr extension found!', 'success');
+                extensionAvailable = true;
+                document.getElementById('testMethodsBtn').disabled = false;
+                testMethods(); // Auto-run next test
+            } else {
+                updateStatus('extensionStatus', '❌ Nostr extension not found. Please install Alby, nos2x, or another NIP-07 compatible extension.', 'error');
+                extensionAvailable = false;
+            }
+        }
+
+        function testMethods() {
+            if (!extensionAvailable) {
+                updateStatus('methodsStatus', '❌ Extension not available', 'error');
+                return;
+            }
+
+            const methods = [];
+            if (typeof window.nostr.getPublicKey === 'function') {
+                methods.push('✅ getPublicKey()');
+            } else {
+                methods.push('❌ getPublicKey()');
+            }
+
+            if (typeof window.nostr.signEvent === 'function') {
+                methods.push('✅ signEvent()');
+            } else {
+                methods.push('❌ signEvent()');
+            }
+
+            if (window.nostr.nip04) {
+                methods.push('✅ nip04 (optional)');
+            } else {
+                methods.push('ℹ️ nip04 (not available)');
+            }
+
+            if (window.nostr.nip44) {
+                methods.push('✅ nip44 (optional)');
+            } else {
+                methods.push('ℹ️ nip44 (not available)');
+            }
+
+            const hasRequired = typeof window.nostr.getPublicKey === 'function' && 
+                              typeof window.nostr.signEvent === 'function';
+
+            if (hasRequired) {
+                updateStatus('methodsStatus', methods.join('<br>'), 'success');
+                methodsAvailable = true;
+                document.getElementById('testPubkeyBtn').disabled = false;
+            } else {
+                updateStatus('methodsStatus', methods.join('<br>'), 'error');
+                methodsAvailable = false;
+            }
+        }
+
+        async function testPublicKey() {
+            if (!methodsAvailable) {
+                updateStatus('pubkeyStatus', '❌ Methods not available', 'error');
+                return;
+            }
+
+            try {
+                updateStatus('pubkeyStatus', '⏳ Requesting public key...', 'warning');
+                const pubkey = await window.nostr.getPublicKey();
+                
+                if (pubkey && typeof pubkey === 'string' && pubkey.length === 64) {
+                    updateStatus('pubkeyStatus', '✅ Public key retrieved successfully!', 'success');
+                    document.getElementById('pubkeyResult').style.display = 'block';
+                    document.getElementById('pubkeyResult').textContent = `Public Key: ${pubkey}`;
+                    pubkeyWorking = true;
+                    document.getElementById('testSigningBtn').disabled = false;
+                } else {
+                    updateStatus('pubkeyStatus', '❌ Invalid public key returned', 'error');
+                }
+            } catch (error) {
+                updateStatus('pubkeyStatus', `❌ Error: ${error.message}`, 'error');
+                console.error('Public key error:', error);
+            }
+        }
+
+        async function testSigning() {
+            if (!pubkeyWorking) {
+                updateStatus('signingStatus', '❌ Public key test not passed', 'error');
+                return;
+            }
+
+            try {
+                updateStatus('signingStatus', '⏳ Testing event signing...', 'warning');
+                
+                const testEvent = {
+                    kind: 1,
+                    created_at: Math.floor(Date.now() / 1000),
+                    tags: [],
+                    content: 'Test event for Nostr Classroom'
+                };
+
+                const signedEvent = await window.nostr.signEvent(testEvent);
+                
+                if (signedEvent && signedEvent.sig && signedEvent.id && signedEvent.pubkey) {
+                    updateStatus('signingStatus', '✅ Event signing works correctly!', 'success');
+                    document.getElementById('signingResult').style.display = 'block';
+                    document.getElementById('signingResult').textContent = JSON.stringify(signedEvent, null, 2);
+                } else {
+                    updateStatus('signingStatus', '❌ Event signing returned invalid data', 'error');
+                }
+            } catch (error) {
+                updateStatus('signingStatus', `❌ Signing error: ${error.message}`, 'error');
+                console.error('Signing error:', error);
+            }
+        }
+
+        // Auto-start checks when page loads
+        setTimeout(() => {
+            checkExtension();
+        }, 500);
+
+        // Check again after a delay in case extension loads slowly
+        setTimeout(() => {
+            if (!extensionAvailable) {
+                checkExtension();
+            }
+        }, 2000);
+    </script>
+</body>
+</html>

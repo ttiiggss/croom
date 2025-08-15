@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nostr Classroom Demo Instructions</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            line-height: 1.6;
+            color: #333;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 12px;
+        }
+        .step {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+            border-left: 4px solid #1976d2;
+        }
+        .step h3 {
+            margin-top: 0;
+            color: #1976d2;
+        }
+        .warning {
+            background: #fff3cd;
+            border-left-color: #ffc107;
+            border: 1px solid #ffeaa7;
+        }
+        .success {
+            background: #d4edda;
+            border-left-color: #28a745;
+            border: 1px solid #c3e6cb;
+        }
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: #1976d2;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            margin: 1rem 0;
+            font-weight: 500;
+        }
+        .btn:hover {
+            background: #1565c0;
+        }
+        .code {
+            background: #f1f3f4;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎓 Nostr Classroom Demo</h1>
+        <p>Experience decentralized education on the Nostr protocol</p>
+    </div>
+
+    <div class="step warning">
+        <h3>⚠️ Prerequisites</h3>
+        <p>Before you begin, you need a <strong>NIP-07 compatible Nostr browser extension</strong>:</p>
+        <ul>
+            <li><strong>Alby</strong> (Recommended): <a href="https://getalby.com/" target="_blank">https://getalby.com/</a></li>
+            <li><strong>nos2x</strong>: Available on Chrome Web Store</li>
+            <li><strong>Flamingo</strong>: <a href="https://flamingo.me/" target="_blank">https://flamingo.me/</a></li>
+        </ul>
+        <p>Install one of these extensions and create/import your Nostr identity before proceeding.</p>
+    </div>
+
+    <div class="step">
+        <h3>1. Start the Application</h3>
+        <p>You need to serve the files through a web server. Choose one of these methods:</p>
+        
+        <h4>Using Python (if installed):</h4>
+        <div class="code">python -m http.server 8000</div>
+        
+        <h4>Using Node.js:</h4>
+        <div class="code">npx http-server -p 8000</div>
+        
+        <h4>Using PHP:</h4>
+        <div class="code">php -S localhost:8000</div>
+        
+        <p>Then open your browser and go to: <a href="http://localhost:8000" target="_blank">http://localhost:8000</a></p>
+    </div>
+
+    <div class="step">
+        <h3>2. Connect Your Nostr Extension</h3>
+        <p>Click the "Connect with Nostr Extension" button. Your browser extension will ask for permission to:</p>
+        <ul>
+            <li>Read your public key</li>
+            <li>Sign events on your behalf</li>
+        </ul>
+        <p>Approve these permissions to continue.</p>
+    </div>
+
+    <div class="step">
+        <h3>3. Explore the Features</h3>
+        <p>Once connected, you can:</p>
+        <ul>
+            <li><strong>Create Classes</strong>: Add new classes with subjects and descriptions</li>
+            <li><strong>Manage Assignments</strong>: Create assignments with due dates</li>
+            <li><strong>View Activity</strong>: See your recent classroom activities</li>
+            <li><strong>Navigate Sections</strong>: Use the sidebar to switch between different views</li>
+        </ul>
+    </div>
+
+    <div class="step success">
+        <h3>✅ Test the Decentralized Features</h3>
+        <p>The application demonstrates Nostr's decentralized capabilities:</p>
+        <ul>
+            <li><strong>Multi-relay Connection</strong>: Connects to 5 different Nostr relays</li>
+            <li><strong>Data Persistence</strong>: Your classes and assignments are stored as Nostr events</li>
+            <li><strong>Identity Verification</strong>: All actions are cryptographically signed</li>
+            <li><strong>Decentralized Storage</strong>: No central server stores your data</li>
+        </ul>
+    </div>
+
+    <div class="step">
+        <h3>4. Understanding the Technology</h3>
+        <p>This application showcases several Nostr concepts:</p>
+        <ul>
+            <li><strong>NIP-01</strong>: Basic protocol flow for events and signatures</li>
+            <li><strong>NIP-07</strong>: Browser extension for secure key management</li>
+            <li><strong>Event Types</strong>: Custom kinds for classes (30030) and assignments (30031)</li>
+            <li><strong>Relay Network</strong>: Distributed data storage across multiple relays</li>
+        </ul>
+    </div>
+
+    <div class="step warning">
+        <h3>🔧 Troubleshooting</h3>
+        <p>If you encounter issues:</p>
+        <ul>
+            <li>Check that your Nostr extension is installed and configured</li>
+            <li>Open browser developer tools (F12) to see any error messages</li>
+            <li>Ensure you're accessing via HTTP/HTTPS (not file:// protocol)</li>
+            <li>Try refreshing the page and reconnecting</li>
+            <li>Verify your extension has the latest updates</li>
+        </ul>
+    </div>
+
+    <div style="text-align: center; margin-top: 3rem;">
+        <a href="index.html" class="btn">🚀 Launch Nostr Classroom</a>
+    </div>
+
+    <footer style="text-align: center; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #e0e0e0; color: #666;">
+        <p>Built with ❤️ for the decentralized web</p>
+        <p>Powered by <a href="https://nostr.com/" target="_blank">Nostr Protocol</a></p>
+    </footer>
+</body>
+</html>

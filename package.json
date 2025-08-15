@@ -1,0 +1,31 @@
+{
+  "name": "nostr-classroom",
+  "version": "1.0.0",
+  "description": "A decentralized classroom management system built on the Nostr protocol",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "dev": "python -m http.server 8000",
+    "serve": "npx http-server -c-1 -p 8000"
+  },
+  "keywords": [
+    "nostr",
+    "classroom",
+    "decentralized",
+    "education",
+    "nip-07"
+  ],
+  "author": "Nostr Developer",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/nostr-classroom"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/nostr-classroom/issues"
+  },
+  "homepage": "https://github.com/your-username/nostr-classroom#readme"
+}
